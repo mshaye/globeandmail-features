@@ -2,261 +2,70 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Questions on TD: Globe quote page module</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Questions on TD</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Source+Serif+4:wght@700&display=swap" rel="stylesheet">
 <style>
-  *, *::before, *::after { box-sizing: border-box; }
-  body {
-    margin: 0;
-    background: #ffffff;
-    color: #1a1a1a;
-    font-family: Roboto, Arial, sans-serif;
-  }
-  .qm {
-    max-width: 880px;
-    margin: 0 auto;
-    padding: 40px 20px;
-  }
-
-  /* Header */
-  .qm-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 12px 16px;
-    border-bottom: 2px solid #1a1a1a;
-    padding-bottom: 10px;
-  }
-  .qm-title {
-    margin: 0;
-    font-size: 20px;
-    font-weight: 700;
-  }
-  .qm-meta {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
-  .qm-tag {
-    font-size: 12px;
-    color: #595959;
-  }
-  .qm-brand {
-    display: inline-flex;
-    align-items: center;
-    min-height: 24px;
-    padding: 0 11px;
-    background: #13215e;
-    border: 1px solid #ffffff;
-    outline: 1px solid #13215e;
-    border-radius: 3px;
-    color: #ffffff;
-    font-size: 9px;
-    font-weight: 700;
-    text-decoration: none;
-    white-space: nowrap;
-  }
-  .qm-brand:hover { background: #1d2f80; }
-  .qm-brand:focus-visible { outline: 3px solid #4a7bd0; outline-offset: 2px; }
-
-  /* Accordion */
-  .qm-item { border-bottom: 1px solid #d8d8d8; }
-  .qm-q {
-    width: 100%;
-    min-height: 44px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 16px;
-    padding: 22px 4px;
-    background: none;
-    border: 0;
-    color: #1a1a1a;
-    text-align: left;
-    cursor: pointer;
-    font: inherit;
-  }
-  .qm-q:focus-visible { outline: 3px solid #4a7bd0; outline-offset: -3px; }
-  .qm-q-text {
-    font-family: 'Source Serif 4', Georgia, serif;
-    font-weight: 700;
-    font-size: 20px;
-    line-height: 1.25;
-  }
-  .qm-icon { flex: none; }
-  .qm-icon .v { transition: opacity 0.15s; }
-  .qm-q[aria-expanded="true"] .qm-icon .v { opacity: 0; }
-
-  .qm-panel { padding: 0 4px 26px; }
-  .qm-panel[hidden] { display: none; }
-  .qm-answer {
-    margin: 0;
-    max-width: 760px;
-    font-size: 16px;
-    line-height: 1.6;
-  }
-
-  /* Registration gate */
-  .qm-teaser {
-    margin: 0;
-    max-width: 760px;
-    font-size: 16px;
-    line-height: 1.6;
-    color: #757575;
-  }
-  .qm-gate {
-    margin-top: 16px;
-    max-width: 560px;
-    padding: 24px;
-    background: #fafafa;
-    border: 1px solid #d8d8d8;
-    border-top: 4px solid #c8102e;
-  }
-  .qm-gate h3 {
-    margin: 0;
-    font-family: 'Source Serif 4', Georgia, serif;
-    font-weight: 700;
-    font-size: 22px;
-    line-height: 1.25;
-  }
-  .qm-gate p {
-    margin: 8px 0 0;
-    font-size: 14px;
-    line-height: 1.5;
-    color: #4a4a4a;
-  }
-  .qm-form {
-    margin-top: 18px;
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-  }
-  .qm-form label { font-size: 13px; font-weight: 500; }
-  .qm-row { display: flex; gap: 8px; flex-wrap: wrap; }
-  .qm-row input {
-    flex: 1 1 240px;
-    min-width: 0;
-    height: 44px;
-    padding: 0 12px;
-    border: 1px solid #8a8a8a;
-    border-radius: 4px;
-    font: 15px Roboto, Arial, sans-serif;
-  }
-  .qm-row button {
-    height: 44px;
-    padding: 0 22px;
-    background: #1a1a1a;
-    color: #ffffff;
-    border: 0;
-    border-radius: 4px;
-    font: 700 15px Roboto, Arial, sans-serif;
-    cursor: pointer;
-  }
-  .qm-login {
-    margin-top: 14px;
-    font-size: 13px;
-    color: #4a4a4a;
-  }
-  .qm-login a { color: #0b5394; font-weight: 700; }
-
-  @media (max-width: 520px) {
-    .qm-q-text { font-size: 18px; }
-    .qm-meta { width: 100%; justify-content: space-between; }
-  }
+body{margin:0;font:16px/1.6 Roboto,Arial,sans-serif;color:#1a1a1a}
+.qm{max-width:800px;margin:0 auto;padding:40px 20px}
+.hd,.ft{display:flex;justify-content:space-between;align-items:flex-end;font-size:12px;color:#595959}
+.hd{border-bottom:2px solid #1a1a1a;padding-bottom:10px}
+.hd h2{margin:0;font-size:20px;color:#1a1a1a}
+.ft{justify-content:flex-end;margin-top:14px}
+.it{border-bottom:1px solid #d8d8d8}
+.q{width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 4px;background:none;border:0;cursor:pointer;text-align:left;font:700 20px/1.25 'Source Serif 4',Georgia,serif;color:inherit}
+.q svg{flex:none}
+.q[aria-expanded=true] .v{display:none}
+.p{padding:0 4px 26px}
+.p[hidden],.a[hidden],.g[hidden]{display:none}
+.a{margin:0}
+.box{max-width:560px;padding:24px;background:#fafafa;border:1px solid #d8d8d8;border-top:4px solid #c8102e;box-sizing:border-box}
+.box h3{margin:0 0 18px;font:700 22px/1.25 'Source Serif 4',Georgia,serif}
+.box label{display:block;font-size:13px;font-weight:500;margin-bottom:6px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row input{flex:1 1 240px;height:44px;padding:0 12px;border:1px solid #8a8a8a;border-radius:4px;font:inherit}
+.row button{height:44px;padding:0 22px;background:#1a1a1a;color:#fff;border:0;border-radius:4px;font:700 15px Roboto,Arial,sans-serif;cursor:pointer}
+.box p,.pitch{margin:14px 0 0;font-size:13px;color:#4a4a4a}
+.pitch{font-size:14px;line-height:1.5;margin-top:12px}
+.pitch b{color:#1a1a1a}
+a{color:#0b5394;font-weight:500}
+.bd{display:inline-flex;align-items:center;gap:8px;border:1px solid #dcdcdc;border-radius:8px;padding:6px 10px 6px 6px}
+.bd img{width:24px;height:24px;border-radius:4px}
 </style>
 </head>
 <body>
-
-<section class="qm" aria-labelledby="qm-title">
-  <div class="qm-head">
-    <h2 class="qm-title" id="qm-title">Questions on TD</h2>
-    <div class="qm-meta">
-      <span class="qm-tag">Using AI to read the news.</span>
-      <a class="qm-brand" href="https://www.stockcalc.com" target="_blank" rel="noopener">www.stockcalc.com</a>
-    </div>
-  </div>
-
-  <!-- Q1: free answer, open by default -->
-  <div class="qm-item">
-    <button class="qm-q" aria-expanded="true" aria-controls="qm-p1" id="qm-b1">
-      <span class="qm-q-text">Is TD still undervalued after its 254% rally?</span>
-      <svg class="qm-icon" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#1a1a1a" stroke-width="2" aria-hidden="true"><path d="M2 9h14"/><path class="v" d="M9 2v14"/></svg>
-    </button>
-    <div class="qm-panel" id="qm-p1" role="region" aria-labelledby="qm-b1">
-      <p class="qm-answer">TD shares trade at 18.8 times earnings with a 2.55% dividend yield, just below their 52-week high of $179.80. Coverage over the past month has centred on the dividend and the share buyback program approved on Oct. 8. The next test is quarterly earnings on Dec. 3, which will show whether profit growth supports the current price.</p>
-    </div>
-  </div>
-
-  <!-- Q2: registration gate -->
-  <div class="qm-item">
-    <button class="qm-q" aria-expanded="false" aria-controls="qm-p2" id="qm-b2">
-      <span class="qm-q-text">Can TD sustain its strong return on equity?</span>
-      <svg class="qm-icon" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#1a1a1a" stroke-width="2" aria-hidden="true"><path d="M2 9h14"/><path class="v" d="M9 2v14"/></svg>
-    </button>
-    <div class="qm-panel" id="qm-p2" role="region" aria-labelledby="qm-b2" hidden>
-      <p class="qm-teaser">This answer draws on TD's last four quarterly results, analyst notes and recent coverage of the bank's capital plans...</p>
-      <div class="qm-gate">
-        <h3>Register for free to read this answer</h3>
-        <p>Get full answers to every question on Globe quote pages, and save stocks to your Watchlist.</p>
-        <form class="qm-form" onsubmit="return false;">
-          <label for="qm-email-2">Email address</label>
-          <div class="qm-row">
-            <input id="qm-email-2" type="email" placeholder="you@example.com" autocomplete="email">
-            <button type="submit">Continue</button>
-          </div>
-        </form>
-        <div class="qm-login">Already registered? <a href="#">Log in</a></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Q3: registration gate -->
-  <div class="qm-item">
-    <button class="qm-q" aria-expanded="false" aria-controls="qm-p3" id="qm-b3">
-      <span class="qm-q-text">Will wealth management drive CIBC's next growth phase?</span>
-      <svg class="qm-icon" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#1a1a1a" stroke-width="2" aria-hidden="true"><path d="M2 9h14"/><path class="v" d="M9 2v14"/></svg>
-    </button>
-    <div class="qm-panel" id="qm-p3" role="region" aria-labelledby="qm-b3" hidden>
-      <p class="qm-teaser">This answer draws on CIBC's latest results, analyst notes and recent coverage of its wealth business...</p>
-      <div class="qm-gate">
-        <h3>Register for free to read this answer</h3>
-        <p>Get full answers to every question on Globe quote pages, and save stocks to your Watchlist.</p>
-        <form class="qm-form" onsubmit="return false;">
-          <label for="qm-email-3">Email address</label>
-          <div class="qm-row">
-            <input id="qm-email-3" type="email" placeholder="you@example.com" autocomplete="email">
-            <button type="submit">Continue</button>
-          </div>
-        </form>
-        <div class="qm-login">Already registered? <a href="#">Log in</a></div>
-      </div>
-    </div>
-  </div>
+<section class="qm">
+<div class="hd"><h2>Questions on TD</h2><span>Updated 9:42 a.m. ET</span></div>
+<div class="it"><button class="q" aria-expanded="false">Is TD still undervalued after its 254% rally?<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 9h14"/><path class="v" d="M9 2v14"/></svg></button><div class="p" hidden><p class="a">TD shares trade at 18.8 times earnings with a 2.55% dividend yield, just below their 52-week high of $179.80. Coverage over the past month has centred on the dividend and the share buyback program approved on Oct. 8. The next test is quarterly earnings on Dec. 3, which will show whether profit growth supports the current price.</p><div class="g"></div></div></div>
+<div class="it"><button class="q" aria-expanded="false">Can TD sustain its strong return on equity?<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 9h14"/><path class="v" d="M9 2v14"/></svg></button><div class="p" hidden><p class="a">TD&#39;s return on equity will turn on three things in the coming quarters: credit losses, the cost of fixing its U.S. compliance problems, and how much capital it returns through the buyback approved on Oct. 8. Quarterly results on Dec. 3 will show which way it is heading.</p><div class="g"></div></div></div>
+<div class="it"><button class="q" aria-expanded="false">Will wealth management drive CIBC&#39;s next growth phase?<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 9h14"/><path class="v" d="M9 2v14"/></svg></button><div class="p" hidden><p class="a">CIBC has been building its wealth business alongside its core lending. Whether it drives the next phase depends on whether fee income keeps growing as interest rates fall and lending margins narrow. The bank&#39;s next quarterly results will give the clearest read.</p><div class="g"></div></div></div>
+<div class="ft"><span class="bd"><img src="data:image/jpeg;base64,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" alt="Stockcalc">Powered by&nbsp;<a href="https://www.stockcalc.com/">www.stockcalc.com</a></span></div>
 </section>
-
+<template id="gate">
+<div class="box">
+<h3>Register for free to read this answer</h3>
+<label>Email address<div class="row"><input type="email" placeholder="you@example.com"><button>Continue</button></div></label>
+<p>Already registered? <a href="#">Log in</a></p>
+</div>
+<p class="pitch"><b>Join the Globe Investor community.</b> Unlock answers and get free Value and Dividend reports for every stock traded in North America. Track the stocks you follow with your own Watchlist.</p>
+</template>
 <script>
-  // One panel open at a time. Clicking an open question closes it.
-  var buttons = document.querySelectorAll('.qm-q');
-  buttons.forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      var wasOpen = btn.getAttribute('aria-expanded') === 'true';
-      buttons.forEach(function (b) {
-        b.setAttribute('aria-expanded', 'false');
-        document.getElementById(b.getAttribute('aria-controls')).hidden = true;
-      });
-      if (!wasOpen) {
-        btn.setAttribute('aria-expanded', 'true');
-        document.getElementById(btn.getAttribute('aria-controls')).hidden = false;
-      }
-    });
-  });
-  document.querySelectorAll('.qm-login a').forEach(function (a) {
-    a.addEventListener('click', function (e) { e.preventDefault(); });
-  });
+let free=null;
+const items=[...document.querySelectorAll('.it')],gate=document.getElementById('gate');
+items.forEach(it=>{
+ const g=it.querySelector('.g');g.append(gate.content.cloneNode(true));
+ it.querySelector('.q').onclick=()=>{
+  const open=it.querySelector('.q').getAttribute('aria-expanded')==='true';
+  items.forEach(o=>{o.querySelector('.q').setAttribute('aria-expanded','false');o.querySelector('.p').hidden=true});
+  if(open)return;
+  free??=it;
+  it.querySelector('.q').setAttribute('aria-expanded','true');
+  it.querySelector('.p').hidden=false;
+  it.querySelector('.a').hidden=free!==it;
+  g.hidden=free===it;
+ };
+});
+document.querySelectorAll('a[href="#"],.row button').forEach(e=>e.onclick=ev=>ev.preventDefault());
 </script>
 </body>
 </html>
